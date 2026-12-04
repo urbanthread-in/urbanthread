@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanThread | Modern Men's Streetwear</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: #f5f5f7; color: #111; padding-bottom: 80px; }
+    header { background: #111; color: #fff; padding: 16px 20px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
+    .brand span { color: #ff4d4d; }
+    .badge { background: #222; border: 1px solid #444; padding: 4px 10px; border-radius: 20px; font-size: 11px; color: #ddd; }
+    .banner { background: linear-gradient(135deg, #1a1a1a, #333); color: #fff; padding: 24px 20px; text-align: center; }
+    .banner h1 { font-size: 22px; margin-bottom: 6px; }
+    .banner p { font-size: 13px; color: #ccc; }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding: 14px 16px; background: #fff; border-bottom: 1px solid #eee; }
+    .filter-btn { padding: 7px 14px; border: 1px solid #ddd; border-radius: 20px; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .filter-btn.active { background: #111; color: #fff; border-color: #111; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; padding: 16px; max-width: 1000px; margin: auto; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 210px; object-fit: cover; background: #eaeaea; }
+    .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .cat { font-size: 10px; text-transform: uppercase; color: #777; font-weight: 700; }
+    .title { font-size: 14px; font-weight: 700; margin: 4px 0; color: #111; }
+    .price-row { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .price { font-size: 16px; font-weight: 800; color: #111; }
+    .mrp { font-size: 12px; text-decoration: line-through; color: #888; }
+    .sizes { display: flex; gap: 5px; margin-bottom: 10px; }
+    .size-opt { flex: 1; text-align: center; padding: 5px 0; border: 1px solid #ddd; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .size-opt.selected { background: #111; color: #fff; border-color: #111; }
+    .btn-order { width: 100%; padding: 10px; background: #111; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-order:active { transform: scale(0.98); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: flex-end; justify-content: center; }
+    .modal.open { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-btn { font-size: 22px; background: none; border: none; cursor: pointer; }
+    .summary { background: #f8f8f8; padding: 12px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 4px; }
+    input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+    .btn-whatsapp { width: 100%; padding: 13px; background: #25D366; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 800; margin-top: 16px; cursor: pointer; }
+    footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">URBAN<span>THREAD</span></div>
+    <div class="badge">Same-Day Delivery: Ambikapur</div>
+  </header>
+
+  <div class="banner">
+    <h1>Upgrade Your Everyday Fit</h1>
+    <p>Premium Oversized Tees, Shirts & Cargos • COD Available</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('tshirt', this)">Oversized Tees</button>
+    <button class="filter-btn" onclick="filterProducts('shirt', this)">Casual Shirts</button>
+    <button class="filter-btn" onclick="filterProducts('cargo', this)">Cargos & Jeans</button>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+
+  <!-- Order Modal -->
+  <div class="modal" id="orderModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Complete Your Order</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="summary" id="orderSummary"></div>
+      <label>Full Name *</label>
+      <input type="text" id="custName" placeholder="Enter your name" required />
+      <label>Mobile Number *</label>
+      <input type="tel" id="custPhone" placeholder="10-digit mobile number" required />
+      <label>Delivery Address (Area / Landmark / City) *</label>
+      <textarea id="custAddress" rows="2" placeholder="e.g., Darripara, Near Oxygen Park, Ambikapur"></textarea>
+      <label>Payment Mode</label>
+      <select id="payMode">
+        <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+        <option value="UPI / Online Payment">UPI / Online Payment (QR on WhatsApp)</option>
+      </select>
+      <button class="btn-whatsapp" onclick="sendWhatsAppOrder()">Confirm Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 UrbanThread • Ambikapur, Chhattisgarh<br/>
+    3-Day Easy Size Exchange Available
+  </footer>
+
+  <script>
+    // APNA WHATSAPP NUMBER YAHAN SET HAI (91 + 10 DIGIT NUMBER)
+    const WHATSAPP_NUMBER = "917481999414";
+
+    // YAHAN APNE PRODUCTS AUR PHOTO LINKS UPDATE KAREIN
+    const products = [
+      {
+        id: 1,
+        category: "tshirt",
+        catLabel: "Oversized Tee",
+        name: "Heavyweight Drop-Shoulder Black Tee",
+        price: 499,
+        mrp: 999,
+        img: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        category: "shirt",
+        catLabel: "Casual Shirt",
+        name: "Textured Oversized White Shirt",
+        price: 699,
+        mrp: 1299,
+        img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        category: "cargo",
+        catLabel: "Cargo Pants",
+        name: "6-Pocket Relaxed Fit Olive Cargo",
+        price: 899,
+        mrp: 1599,
+        img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        category: "tshirt",
+        catLabel: "Oversized Tee",
+        name: "Minimal Graphic White Street Tee",
+        price: 549,
+        mrp: 999,
+        img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let selectedSizes = {};
+    let currentOrderItem = null;
+
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+      filtered.forEach(p => {
+        if (!selectedSizes[p.id]) selectedSizes[p.id] = 'L';
+        const sizesHtml = ['S', 'M', 'L', 'XL'].map(sz =>
+          `<div class="size-opt ${selectedSizes[p.id] === sz ? 'selected' : ''}" onclick="selectSize(${p.id}, '${sz}', this)">${sz}</div>`
+        ).join('');
+
+        grid.innerHTML += `
+          <div class="card">
+            <img src="${p.img}" alt="${p.name}" />
+            <div class="card-body">
+              <div>
+                <div class="cat">${p.catLabel}</div>
+                <div class="title">${p.name}</div>
+                <div class="price-row">
+                  <span class="price">₹${p.price}</span>
+                  <span class="mrp">₹${p.mrp}</span>
+                </div>
+                <div class="sizes">${sizesHtml}</div>
+              </div>
+              <button class="btn-order" onclick="openOrder(${p.id})">Buy Now</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function selectSize(prodId, size, el) {
+      selectedSizes[prodId] = size;
+      const parent = el.parentElement;
+      Array.from(parent.children).forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat);
+    }
+
+    function openOrder(prodId) {
+      const item = products.find(p => p.id === prodId);
+      const size = selectedSizes[prodId] || 'L';
+      currentOrderItem = { ...item, size };
+      document.getElementById('orderSummary').innerHTML = `
+        <strong>${item.name}</strong><br/>
+        Size: <b>${size}</b> | Price: <b>₹${item.price}</b>
+      `;
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('orderModal').classList.remove('open');
+    }
+
+    function sendWhatsAppOrder() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const payMode = document.getElementById('payMode').value;
+
+      if (!name || !phone || !address) {
+        alert("Please fill your Name, Mobile Number, and Address.");
+        return;
+      }
+
+      const msg = `*NEW ORDER - URBANTHREAD*%0A%0A` +
+                  `*Product:* ${currentOrderItem.name}%0A` +
+                  `*Size:* ${currentOrderItem.size}%0A` +
+                  `*Price:* ₹${currentOrderItem.price}%0A` +
+                  `*Payment:* ${payMode}%0A%0A` +
+                  `*Customer Details:*%0A` +
+                  `Name: ${name}%0A` +
+                  `Phone: ${phone}%0A` +
+                  `Address: ${address}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+      closeModal();
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
