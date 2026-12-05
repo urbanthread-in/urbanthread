@@ -3,37 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UrbanThread | Modern Men's Streetwear</title>
+  <title>UrbanThread | Men's Streetwear</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { background: #f5f5f7; color: #111; padding-bottom: 85px; }
-    
-    /* Header */
     header { background: #111; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
     .brand { font-size: 19px; font-weight: 800; letter-spacing: 1px; }
     .brand span { color: #ff4d4d; }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-actions { display: flex; gap: 10px; }
     .icon-btn { position: relative; background: #222; border: 1px solid #333; color: #fff; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; }
-    .count-badge { position: absolute; top: -5px; right: -5px; background: #ff4d4d; color: #fff; font-size: 10px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
-
-    /* Banner & Filters */
+    .count-badge { position: absolute; top: -5px; right: -5px; background: #ff4d4d; color: #fff; font-size: 10px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
     .banner { background: linear-gradient(135deg, #1a1a1a, #333); color: #fff; padding: 20px 16px; text-align: center; }
     .banner h1 { font-size: 20px; margin-bottom: 5px; }
     .banner p { font-size: 12px; color: #ccc; }
     .filters { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; background: #fff; border-bottom: 1px solid #eee; }
     .filter-btn { padding: 7px 14px; border: 1px solid #ddd; border-radius: 20px; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .filter-btn.active { background: #111; color: #fff; border-color: #111; }
-
-    /* Product Grid */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 12px; padding: 14px; max-width: 1000px; margin: auto; }
     .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; position: relative; }
-    .wish-btn { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.92); border: none; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15); z-index: 5; }
+    .wish-btn { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.92); border: none; font-size: 16px; cursor: pointer; z-index: 5; }
     .card img { width: 100%; height: 200px; object-fit: cover; background: #eaeaea; }
     .card-body { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .cat { font-size: 10px; text-transform: uppercase; color: #777; font-weight: 700; }
-    .title { font-size: 13px; font-weight: 700; margin: 4px 0; color: #111; line-height: 1.3; }
+    .title { font-size: 13px; font-weight: 700; margin: 4px 0; }
     .price-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-    .price { font-size: 15px; font-weight: 800; color: #111; }
+    .price { font-size: 15px; font-weight: 800; }
     .mrp { font-size: 11px; text-decoration: line-through; color: #888; }
     .sizes { display: flex; gap: 4px; margin-bottom: 9px; }
     .size-opt { flex: 1; text-align: center; padding: 4px 0; border: 1px solid #ddd; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -41,20 +35,13 @@
     .card-btns { display: flex; gap: 6px; }
     .btn-cart { flex: 1; padding: 9px 4px; background: #fff; color: #111; border: 1.5px solid #111; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-buy { flex: 1; padding: 9px 4px; background: #111; color: #fff; border: 1.5px solid #111; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .btn-cart:active, .btn-buy:active { transform: scale(0.97); }
-
-    /* Floating Bottom Cart Bar */
-    .bottom-bar { display: none; position: fixed; bottom: 12px; left: 12px; right: 12px; max-width: 480px; margin: auto; background: #111; color: #fff; padding: 12px 16px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 90; justify-content: space-between; align-items: center; cursor: pointer; }
+    .bottom-bar { display: none; position: fixed; bottom: 12px; left: 12px; right: 12px; max-width: 480px; margin: auto; background: #111; color: #fff; padding: 12px 16px; border-radius: 14px; z-index: 90; justify-content: space-between; align-items: center; cursor: pointer; }
     .bottom-bar.show { display: flex; }
-
-    /* Modals / Drawers */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: flex-end; justify-content: center; }
     .modal.open { display: flex; }
     .modal-box { background: #fff; width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; padding: 20px; max-height: 88vh; overflow-y: auto; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-    .close-btn { font-size: 24px; background: none; border: none; cursor: pointer; line-height: 1; }
-    
-    /* Cart & Wishlist Items */
+    .close-btn { font-size: 24px; background: none; border: none; cursor: pointer; }
     .list-item { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
     .list-item img { width: 56px; height: 68px; object-fit: cover; border-radius: 8px; }
     .list-info { flex: 1; }
@@ -62,362 +49,135 @@
     .list-info p { font-size: 12px; color: #666; }
     .qty-box { display: flex; align-items: center; gap: 8px; }
     .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid #ccc; background: #fff; font-weight: 800; cursor: pointer; }
-
-    /* Checkout Form */
     .summary { background: #f8f8f8; padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; }
     label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 4px; }
     input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
     .upi-box { display: none; background: #f0f4ff; border: 1px solid #c5d6ff; padding: 12px; border-radius: 10px; margin-top: 12px; text-align: center; }
-    .upi-box p { font-size: 12px; color: #333; margin-bottom: 8px; }
-    .btn-upi { display: inline-block; width: 100%; padding: 11px; background: #5f259f; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-upi { width: 100%; padding: 11px; background: #5f259f; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; margin: 6px 0; }
     .btn-whatsapp { width: 100%; padding: 13px; background: #25D366; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 800; margin-top: 12px; cursor: pointer; }
     .btn-primary { width: 100%; padding: 13px; background: #111; color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; margin-top: 12px; cursor: pointer; }
-    
-    /* Toast Notification */
-    .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+    .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 12px; z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
     .toast.show { opacity: 1; }
     footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
   </style>
 </head>
 <body>
-
   <header>
     <div class="brand">URBAN<span>THREAD</span></div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="openWishlist()" title="Favorites">
-        ❤️ <span class="count-badge" id="wishCount">0</span>
-      </button>
-      <button class="icon-btn" onclick="openCart()" title="Cart">
-        🛒 <span class="count-badge" id="cartCount">0</span>
-      </button>
+      <button class="icon-btn" onclick="openWishlist()">❤️<span class="count-badge" id="wishCount">0</span></button>
+      <button class="icon-btn" onclick="openCart()">🛒<span class="count-badge" id="cartCount">0</span></button>
     </div>
   </header>
-
-  <div class="toast" id="toast">Added to Cart!</div>
-
+  <div class="toast" id="toast">Added!</div>
   <div class="banner">
     <h1>Upgrade Your Everyday Fit</h1>
     <p>Same-Day Delivery in Ambikapur • COD & UPI Available</p>
   </div>
-
   <div class="filters">
     <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
     <button class="filter-btn" onclick="filterProducts('tshirt', this)">Oversized Tees</button>
     <button class="filter-btn" onclick="filterProducts('shirt', this)">Casual Shirts</button>
     <button class="filter-btn" onclick="filterProducts('cargo', this)">Cargos & Jeans</button>
   </div>
-
   <div class="grid" id="productGrid"></div>
-
-  <!-- Floating Cart Bar -->
   <div class="bottom-bar" id="bottomCartBar" onclick="openCart()">
-    <div>
-      <strong id="barItemsText">1 Item in Cart</strong><br/>
-      <span style="font-size:12px; color:#ccc;" id="barTotalText">Total: ₹499</span>
-    </div>
-    <div style="background:#fff; color:#111; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:800;">
-      View Cart →
-    </div>
+    <div><strong id="barItemsText">1 Item</strong><br/><span style="font-size:12px;color:#ccc" id="barTotalText">₹499</span></div>
+    <div style="background:#fff;color:#111;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:800">View Cart →</div>
   </div>
-
-  <!-- Wishlist Modal -->
-  <div class="modal" id="wishlistModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Saved Favorites ❤️</h3>
-        <button class="close-btn" onclick="closeAllModals()">&times;</button>
-      </div>
-      <div id="wishlistItems"></div>
-    </div>
-  </div>
-
-  <!-- Cart Modal -->
-  <div class="modal" id="cartModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Your Shopping Cart 🛒</h3>
-        <button class="close-btn" onclick="closeAllModals()">&times;</button>
-      </div>
-      <div id="cartItems"></div>
-      <div id="cartFooter"></div>
-    </div>
-  </div>
-
-  <!-- Checkout Modal -->
+  <div class="modal" id="wishlistModal"><div class="modal-box"><div class="modal-header"><h3>Favorites ❤️</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div id="wishlistItems"></div></div></div>
+  <div class="modal" id="cartModal"><div class="modal-box"><div class="modal-header"><h3>Your Cart 🛒</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div id="cartItems"></div><div id="cartFooter"></div></div></div>
   <div class="modal" id="orderModal">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3>Complete Your Order</h3>
-        <button class="close-btn" onclick="closeAllModals()">&times;</button>
-      </div>
+      <div class="modal-header"><h3>Complete Order</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
       <div class="summary" id="orderSummary"></div>
-      <label>Full Name *</label>
-      <input type="text" id="custName" placeholder="Enter your name" required />
-      <label>Mobile Number *</label>
-      <input type="tel" id="custPhone" placeholder="10-digit mobile number" required />
-      <label>Delivery Address (Area / Landmark / City) *</label>
-      <textarea id="custAddress" rows="2" placeholder="e.g., Darripara, Near Oxygen Park, Ambikapur"></textarea>
+      <label>Full Name *</label><input type="text" id="custName" placeholder="Enter your name" />
+      <label>Mobile Number *</label><input type="tel" id="custPhone" placeholder="10-digit mobile number" />
+      <label>Delivery Address *</label><textarea id="custAddress" rows="2" placeholder="Area / Landmark, Ambikapur"></textarea>
       <label>Payment Mode</label>
       <select id="payMode" onchange="toggleUpiBox()">
         <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
-        <option value="UPI / Online Payment">UPI / Online Payment (PhonePe / GPay / Paytm)</option>
+        <option value="UPI / Online Payment">UPI / Online Payment (PhonePe / GPay)</option>
       </select>
-
       <div class="upi-box" id="upiBox">
-        <p>Step 1: Pay directly to <b>Sehzadashahid@ibl</b></p>
+        <p style="font-size:12px">Pay directly to <b>Sehzadashahid@ibl</b></p>
         <button type="button" class="btn-upi" id="upiPayBtn" onclick="payViaUpi()">Pay Now via UPI App</button>
-        <p style="margin-top:6px; font-size:11px; color:#555;">Step 2: Payment ke baad neeche WhatsApp button dabakar order confirm karein.</p>
+        <p style="font-size:11px;color:#555">Payment ke baad neeche WhatsApp button dabayein.</p>
       </div>
-
       <button class="btn-whatsapp" onclick="sendWhatsAppOrder()">Confirm Order on WhatsApp</button>
     </div>
   </div>
-
-  <footer>
-    © 2026 UrbanThread • Ambikapur, Chhattisgarh<br/>
-    3-Day Easy Size Exchange Available
-  </footer>
-
+  <footer>© 2026 UrbanThread • Ambikapur, Chhattisgarh<br/>3-Day Easy Size Exchange Available</footer>
   <script>
     const WHATSAPP_NUMBER = "917481999414";
     const UPI_ID = "Sehzadashahid@ibl";
-    const MERCHANT_NAME = "UrbanThread";
-
-    // YAHAN APNE PRODUCTS ADD YA EDIT KAREIN
     const products = [
-      {
-        id: 1,
-        category: "tshirt",
-        catLabel: "Oversized Tee",
-        name: "Heavyweight Drop-Shoulder Black Tee",
-        price: 499,
-        mrp: 999,
-        img: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 2,
-        category: "shirt",
-        catLabel: "Casual Shirt",
-        name: "Textured Oversized Casual Shirt",
-        price: 699,
-        mrp: 1299,
-        img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 3,
-        category: "cargo",
-        catLabel: "Cargo Pants",
-        name: "6-Pocket Relaxed Fit Olive Cargo",
-        price: 899,
-        mrp: 1599,
-        img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 4,
-        category: "tshirt",
-        catLabel: "Oversized Tee",
-        name: "Minimal Graphic White Street Tee",
-        price: 549,
-        mrp: 999,
-        img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
-      }
+      { id: 1, category: "tshirt", catLabel: "Oversized Tee", name: "Heavyweight Drop-Shoulder Black Tee", price: 499, mrp: 999, img: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, category: "shirt", catLabel: "Casual Shirt", name: "Textured Oversized Casual Shirt", price: 699, mrp: 1299, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, category: "cargo", catLabel: "Cargo Pants", name: "6-Pocket Relaxed Fit Olive Cargo", price: 899, mrp: 1599, img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, category: "tshirt", catLabel: "Oversized Tee", name: "Minimal Graphic White Street Tee", price: 549, mrp: 999, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" }
     ];
-
-    let selectedSizes = {};
-    let wishlist = JSON.parse(localStorage.getItem('ut_wishlist') || '[]');
-    let cart = JSON.parse(localStorage.getItem('ut_cart') || '[]');
-    let checkoutItems = [];
-    let currentFilter = 'all';
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.innerText = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 1800);
-    }
-
-    function saveState() {
-      localStorage.setItem('ut_wishlist', JSON.stringify(wishlist));
-      localStorage.setItem('ut_cart', JSON.stringify(cart));
-      updateBadges();
-    }
-
+    let selectedSizes = {}, wishlist = JSON.parse(localStorage.getItem('ut_w') || '[]'), cart = JSON.parse(localStorage.getItem('ut_c') || '[]'), checkoutItems = [], currentFilter = 'all';
+    function showToast(m) { const t = document.getElementById('toast'); t.innerText = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
+    function saveState() { localStorage.setItem('ut_w', JSON.stringify(wishlist)); localStorage.setItem('ut_c', JSON.stringify(cart)); updateBadges(); }
     function updateBadges() {
       document.getElementById('wishCount').innerText = wishlist.length;
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalAmt = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-      document.getElementById('cartCount').innerText = totalQty;
-
-      const bar = document.getElementById('bottomCartBar');
-      if (totalQty > 0) {
-        document.getElementById('barItemsText').innerText = `${totalQty} Item${totalQty > 1 ? 's' : ''} in Cart`;
-        document.getElementById('barTotalText').innerText = `Total: ₹${totalAmt}`;
-        bar.classList.add('show');
-      } else {
-        bar.classList.remove('show');
-      }
+      const q = cart.reduce((s, i) => s + i.qty, 0), a = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartCount').innerText = q;
+      const b = document.getElementById('bottomCartBar');
+      if (q > 0) { document.getElementById('barItemsText').innerText = q + ' Item(s) in Cart'; document.getElementById('barTotalText').innerText = 'Total: ₹' + a; b.classList.add('show'); } else b.classList.remove('show');
     }
-
-    function renderProducts(filter = currentFilter) {
-      currentFilter = filter;
-      const grid = document.getElementById('productGrid');
-      grid.innerHTML = '';
-      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
-
-      filtered.forEach(p => {
+    function renderProducts(f = currentFilter) {
+      currentFilter = f;
+      const g = document.getElementById('productGrid'); g.innerHTML = '';
+      (f === 'all' ? products : products.filter(p => p.category === f)).forEach(p => {
         if (!selectedSizes[p.id]) selectedSizes[p.id] = 'L';
-        const isWished = wishlist.includes(p.id);
-        const sizesHtml = ['S', 'M', 'L', 'XL'].map(sz =>
-          `<div class="size-opt ${selectedSizes[p.id] === sz ? 'selected' : ''}" onclick="selectSize(${p.id}, '${sz}', this)">${sz}</div>`
-        ).join('');
-
-        grid.innerHTML += `
-          <div class="card">
-            <button class="wish-btn" onclick="toggleWishlist(${p.id})">${isWished ? '❤️' : '🤍'}</button>
-            <img src="${p.img}" alt="${p.name}" />
-            <div class="card-body">
-              <div>
-                <div class="cat">${p.catLabel}</div>
-                <div class="title">${p.name}</div>
-                <div class="price-row">
-                  <span class="price">₹${p.price}</span>
-                  <span class="mrp">₹${p.mrp}</span>
-                </div>
-                <div class="sizes">${sizesHtml}</div>
-              </div>
-              <div class="card-btns">
-                <button class="btn-cart" onclick="addToCart(${p.id})">+ Cart</button>
-                <button class="btn-buy" onclick="buyNowSingle(${p.id})">Buy Now</button>
-              </div>
-            </div>
-          </div>
-        `;
+        const sz = ['S','M','L','XL'].map(s => `<div class="size-opt ${selectedSizes[p.id]===s?'selected':''}" onclick="selectSize(${p.id},'${s}',this)">${s}</div>`).join('');
+        g.innerHTML += `<div class="card"><button class="wish-btn" onclick="toggleWishlist(${p.id})">${wishlist.includes(p.id)?'❤️':'🤍'}</button><img src="${p.img}"/><div class="card-body"><div><div class="cat">${p.catLabel}</div><div class="title">${p.name}</div><div class="price-row"><span class="price">₹${p.price}</span><span class="mrp">₹${p.mrp}</span></div><div class="sizes">${sz}</div></div><div class="card-btns"><button class="btn-cart" onclick="addToCart(${p.id})">+ Cart</button><button class="btn-buy" onclick="buyNowSingle(${p.id})">Buy Now</button></div></div></div>`;
       });
     }
-
-    function selectSize(prodId, size, el) {
-      selectedSizes[prodId] = size;
-      Array.from(el.parentElement.children).forEach(c => c.classList.remove('selected'));
-      el.classList.add('selected');
-    }
-
-    function filterProducts(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProducts(cat);
-    }
-
-    function toggleWishlist(prodId) {
-      if (wishlist.includes(prodId)) {
-        wishlist = wishlist.filter(id => id !== prodId);
-        showToast("Removed from Favorites");
-      } else {
-        wishlist.push(prodId);
-        showToast("Saved to Favorites ❤️");
-      }
-      saveState();
-      renderProducts();
-    }
-
+    function selectSize(id, s, el) { selectedSizes[id] = s; Array.from(el.parentElement.children).forEach(c => c.classList.remove('selected')); el.classList.add('selected'); }
+    function filterProducts(c, b) { document.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderProducts(c); }
+    function toggleWishlist(id) { wishlist = wishlist.includes(id) ? wishlist.filter(x => x !== id) : [...wishlist, id]; showToast(wishlist.includes(id) ? "Saved ❤️" : "Removed"); saveState(); renderProducts(); }
     function openWishlist() {
-      const container = document.getElementById('wishlistItems');
-      if (wishlist.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:#777; padding:25px 0;">Aapki Wishlist abhi khaali hai. Pasand ke kapdon par ❤️ dabayein!</p>`;
-      } else {
-        container.innerHTML = wishlist.map(id => {
-          const p = products.find(item => item.id === id);
-          if (!p) return '';
-          return `
-            <div class="list-item">
-              <img src="${p.img}" />
-              <div class="list-info">
-                <h4>${p.name}</h4>
-                <p>₹${p.price}</p>
-              </div>
-              <button class="btn-buy" style="flex:none; padding:7px 12px;" onclick="addToCart(${p.id}); closeAllModals();">+ Cart</button>
-              <button class="close-btn" style="font-size:18px; color:#999;" onclick="toggleWishlist(${p.id}); openWishlist();">&times;</button>
-            </div>
-          `;
-        }).join('');
-      }
+      const c = document.getElementById('wishlistItems');
+      c.innerHTML = wishlist.length ? wishlist.map(id => { const p = products.find(x => x.id === id); return p ? `<div class="list-item"><img src="${p.img}"/><div class="list-info"><h4>${p.name}</h4><p>₹${p.price}</p></div><button class="btn-buy" style="flex:none;padding:7px 12px" onclick="addToCart(${p.id});closeAllModals()">+ Cart</button><button class="close-btn" onclick="toggleWishlist(${p.id});openWishlist()">&times;</button></div>` : ''; }).join('') : '<p style="text-align:center;color:#777;padding:20px">Wishlist khaali hai.</p>';
       document.getElementById('wishlistModal').classList.add('open');
     }
-
-    function addToCart(prodId) {
-      const prod = products.find(p => p.id === prodId);
-      const size = selectedSizes[prodId] || 'L';
-      const existing = cart.find(c => c.id === prodId && c.size === size);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: prod.id, name: prod.name, price: prod.price, img: prod.img, size: size, qty: 1 });
-      }
-      saveState();
-      showToast(`Added (${size}) to Cart 🛒`);
-    }
-
-    function changeQty(index, delta) {
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) cart.splice(index, 1);
-      saveState();
-      openCart();
-    }
-
+    function addToCart(id) { const p = products.find(x => x.id === id), s = selectedSizes[id] || 'L', ex = cart.find(x => x.id === id && x.size === s); ex ? ex.qty++ : cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, size: s, qty: 1 }); saveState(); showToast(`Added (${s}) to Cart 🛒`); }
+    function changeQty(i, d) { cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); saveState(); openCart(); }
     function openCart() {
-      const container = document.getElementById('cartItems');
-      const footer = document.getElementById('cartFooter');
-      if (cart.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:#777; padding:25px 0;">Aapka Cart abhi khaali hai.</p>`;
-        footer.innerHTML = '';
-      } else {
-        let total = 0;
-        container.innerHTML = cart.map((item, idx) => {
-          total += item.price * item.qty;
-          return `
-            <div class="list-item">
-              <img src="${item.img}" />
-              <div class="list-info">
-                <h4>${item.name}</h4>
-                <p>Size: <b>${item.size}</b> | ₹${item.price} × ${item.qty}</p>
-              </div>
-              <div class="qty-box">
-                <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
-                <span style="font-weight:700; font-size:13px;">${item.qty}</span>
-                <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-        footer.innerHTML = `
-          <div style="display:flex; justify-content:space-between; font-weight:800; font-size:16px; margin-top:14px;">
-            <span>Total Payable:</span>
-            <span>₹${total}</span>
-          </div>
-          <button class="btn-primary" onclick="checkoutCart()">Proceed to Order (₹${total})</button>
-        `;
-      }
+      const c = document.getElementById('cartItems'), f = document.getElementById('cartFooter');
+      if (!cart.length) { c.innerHTML = '<p style="text-align:center;color:#777;padding:20px">Cart khaali hai.</p>'; f.innerHTML = ''; }
+      else { let t = 0; c.innerHTML = cart.map((x, i) => { t += x.price * x.qty; return `<div class="list-item"><img src="${x.img}"/><div class="list-info"><h4>${x.name}</h4><p>Size: <b>${x.size}</b> | ₹${x.price}×${x.qty}</p></div><div class="qty-box"><button class="qty-btn" onclick="changeQty(${i},-1)">-</button><b>${x.qty}</b><button class="qty-btn" onclick="changeQty(${i},1)">+</button></div></div>`; }).join(''); f.innerHTML = `<div style="display:flex;justify-content:space-between;font-weight:800;margin-top:14px"><span>Total:</span><span>₹${t}</span></div><button class="btn-primary" onclick="checkoutCart()">Proceed to Order (₹${t})</button>`; }
       document.getElementById('cartModal').classList.add('open');
     }
-
-    function buyNowSingle(prodId) {
-      const p = products.find(item => item.id === prodId);
-      const size = selectedSizes[prodId] || 'L';
-      checkoutItems = [{ id: p.id, name: p.name, price: p.price, size: size, qty: 1 }];
-      openCheckoutModal();
-    }
-
-    function checkoutCart() {
-      checkoutItems = [...cart];
-      closeAllModals();
-      openCheckoutModal();
-    }
-
+    function buyNowSingle(id) { const p = products.find(x => x.id === id); checkoutItems = [{ id: p.id, name: p.name, price: p.price, size: selectedSizes[id] || 'L', qty: 1 }]; openCheckoutModal(); }
+    function checkoutCart() { checkoutItems = [...cart]; closeAllModals(); openCheckoutModal(); }
     function openCheckoutModal() {
-      // Load saved customer details
-      const saved = JSON.parse(localStorage.getItem('ut_customer') || '{}');
-      if (saved.name) document.getElementById('custName').value = saved.name;
-      if (saved.phone) document.getElementById('custPhone').value = saved.phone;
-      if (saved.address) document.getElementById('custAddress').value = saved.address;
-
-      const total = checkoutItems.reduce((sum, i) => sum + (i.price * i.qty), 0);
-      const lines = checkoutItems.map(i => 
+      const sv = JSON.parse(localStorage.getItem('ut_u') || '{}');
+      if (sv.n) document.getElementById('custName').value = sv.n;
+      if (sv.p) document.getElementById('custPhone').value = sv.p;
+      if (sv.a) document.getElementById('custAddress').value = sv.a;
+      const t = checkoutItems.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('orderSummary').innerHTML = checkoutItems.map(i => `• ${i.name} (<b>${i.size}</b> × ${i.qty}) — ₹${i.price*i.qty}`).join('<br/>') + `<hr style="margin:8px 0;border:none;border-top:1px solid #ddd"/><strong>Total: ₹${t}</strong>`;
+      document.getElementById('upiPayBtn').innerText = `Pay ₹${t} via UPI App`;
+      toggleUpiBox(); document.getElementById('orderModal').classList.add('open');
+    }
+    function toggleUpiBox() { document.getElementById('upiBox').style.display = document.getElementById('payMode').value.includes('UPI') ? 'block' : 'none'; }
+    function payViaUpi() { const t = checkoutItems.reduce((s, i) => s + i.price * i.qty, 0); window.location.href = `upi://pay?pa=${UPI_ID}&pn=UrbanThread&am=${t}&cu=INR`; }
+    function closeAllModals() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); }
+    function sendWhatsAppOrder() {
+      const n = document.getElementById('custName').value.trim(), p = document.getElementById('custPhone').value.trim(), a = document.getElementById('custAddress').value.trim(), m = document.getElementById('payMode').value;
+      if (!n || !p || !a) return alert("Name, Phone aur Address bharein.");
+      localStorage.setItem('ut_u', JSON.stringify({ n, p, a }));
+      const t = checkoutItems.reduce((s, i) => s + i.price * i.qty, 0);
+      const list = checkoutItems.map((i, x) => `${x+1}. ${i.name} (${i.size}×${i.qty}) - ₹${i.price*i.qty}`).join('%0A');
+      const msg = `*NEW ORDER - URBANTHREAD*%0A%0A${list}%0A%0A*Total:* ₹${t}%0A*Payment:* ${m}%0A%0A*Customer:* ${n} (${p})%0A*Address:* ${a}`;
+      if (checkoutItems.length === cart.length && cart.length > 0) { cart = []; saveState(); }
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank'); closeAllModals();
+    }
+    renderProducts(); updateBadges();
+  </script>
+</body>
+</html>
