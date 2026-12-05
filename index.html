@@ -39,7 +39,10 @@
     .summary { background: #f8f8f8; padding: 12px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; }
     label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 4px; }
     input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
-    .btn-whatsapp { width: 100%; padding: 13px; background: #25D366; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 800; margin-top: 16px; cursor: pointer; }
+    .upi-box { display: none; background: #f0f4ff; border: 1px solid #c5d6ff; padding: 12px; border-radius: 10px; margin-top: 12px; text-align: center; }
+    .upi-box p { font-size: 12px; color: #333; margin-bottom: 8px; }
+    .btn-upi { display: inline-block; width: 100%; padding: 11px; background: #5f259f; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .btn-whatsapp { width: 100%; padding: 13px; background: #25D366; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 800; margin-top: 12px; cursor: pointer; }
     footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
   </style>
 </head>
@@ -52,7 +55,7 @@
 
   <div class="banner">
     <h1>Upgrade Your Everyday Fit</h1>
-    <p>Premium Oversized Tees, Shirts & Cargos • COD Available</p>
+    <p>Premium Oversized Tees, Shirts & Cargos • COD & UPI Available</p>
   </div>
 
   <div class="filters">
@@ -79,10 +82,17 @@
       <label>Delivery Address (Area / Landmark / City) *</label>
       <textarea id="custAddress" rows="2" placeholder="e.g., Darripara, Near Oxygen Park, Ambikapur"></textarea>
       <label>Payment Mode</label>
-      <select id="payMode">
+      <select id="payMode" onchange="toggleUpiBox()">
         <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
-        <option value="UPI / Online Payment">UPI / Online Payment (QR on WhatsApp)</option>
+        <option value="UPI / Online Payment">UPI / Online Payment (PhonePe / GPay / Paytm)</option>
       </select>
+
+      <div class="upi-box" id="upiBox">
+        <p>Step 1: Pay directly to <b>Sehzadashahid@ibl</b></p>
+        <button type="button" class="btn-upi" id="upiPayBtn" onclick="payViaUpi()">Pay Now via UPI App</button>
+        <p style="margin-top:6px; font-size:11px; color:#555;">Step 2: Payment ke baad neeche WhatsApp button dabakar order confirm karein.</p>
+      </div>
+
       <button class="btn-whatsapp" onclick="sendWhatsAppOrder()">Confirm Order on WhatsApp</button>
     </div>
   </div>
@@ -93,10 +103,10 @@
   </footer>
 
   <script>
-    // APNA WHATSAPP NUMBER YAHAN SET HAI (91 + 10 DIGIT NUMBER)
     const WHATSAPP_NUMBER = "917481999414";
+    const UPI_ID = "Sehzadashahid@ibl";
+    const MERCHANT_NAME = "UrbanThread";
 
-    // YAHAN APNE PRODUCTS AUR PHOTO LINKS UPDATE KAREIN
     const products = [
       {
         id: 1,
@@ -111,7 +121,7 @@
         id: 2,
         category: "shirt",
         catLabel: "Casual Shirt",
-        name: "Textured Oversized White Shirt",
+        name: "Textured Oversized Casual Shirt",
         price: 699,
         mrp: 1299,
         img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
@@ -191,7 +201,21 @@
         <strong>${item.name}</strong><br/>
         Size: <b>${size}</b> | Price: <b>₹${item.price}</b>
       `;
+      document.getElementById('upiPayBtn').innerText = `Pay ₹${item.price} via UPI App`;
+      toggleUpiBox();
       document.getElementById('orderModal').classList.add('open');
+    }
+
+    function toggleUpiBox() {
+      const mode = document.getElementById('payMode').value;
+      document.getElementById('upiBox').style.display = mode.includes('UPI') ? 'block' : 'none';
+    }
+
+    function payViaUpi() {
+      if (!currentOrderItem) return;
+      const note = encodeURIComponent(`${currentOrderItem.name} (${currentOrderItem.size})`);
+      const upiUrl = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${currentOrderItem.price}&cu=INR&tn=${note}`;
+      window.location.href = upiUrl;
     }
 
     function closeModal() {
